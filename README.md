@@ -2,6 +2,16 @@
 
 A Cowork plugin that fans out search queries to Gemini, Exa, and Grok in parallel, then synthesizes results through Claude Haiku.
 
+## Note for future sessions: three places, three jobs
+
+Search code lives in three places. They are separate on purpose.
+
+1. **`~/Dev/modal-agents/src/search/`** is the deployed multisearch service on Modal. It is the newest copy of the search module and is what "use multisearch" calls.
+2. **`servers/` in this repo** is the Cowork plugin described below. It is an older copy of the same module.
+3. **`ai-search-probe/` in this repo** is a standalone research script. It does not use Modal or the plugin's providers.
+
+The first two summarize results for general search. The probe keeps each engine's own answer, search queries and citations, for research into what AI assistants cite. See `ai-search-probe/README.md` for what it does and why.
+
 ## Components
 
 | Component | Path | Description |

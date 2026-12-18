@@ -125,6 +125,5 @@ Each engine's record has the same fields:
 
 ## Status
 
-- 2026-12-18: Claude, Gemini and Exa engines tested and working, in the folder's own `.venv` (anthropic 2.22.0, google-genai 3.11.1, exa-py 2.30.0, openai 3.73.0).
-- 2026-12-18: OpenAI engine written from the docs and not yet run successfully. The first stored key was rejected, most likely cut off at 128 characters by the Keychain prompt.
-- Cost seen on one test question: Claude used about 70,000 input tokens and 11 searches, roughly $0.45 at Opus 5.5 rates.
+- 2026-12-18: all four engines tested and working, in the folder's own `.venv` (anthropic 2.22.0, openai 3.73.0, google-genai 3.11.1, exa-py 2.30.0).
+- Cost seen on one test question: Claude used about 70,000 input tokens and 11 searches, roughly $0.45 at Opus 5.5 rates. OpenAI used about 29,000 input tokens and 4 search calls.

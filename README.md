@@ -12,6 +12,13 @@ Search code lives in three places. They are separate on purpose.
 
 The first two summarize results for general search. The probe keeps each engine's own answer, search queries and citations, for research into what AI assistants cite. See `ai-search-probe/README.md` for what it does and why.
 
+## Notes from use for research (2026-12-20)
+
+- **The probe works for general research too**, not only for buyer questions. Run it with `--engines gemini,openai,exa` when you want each engine's answer and citations instead of one Haiku summary. Its Claude engine cost about $0.45 a question in testing, so leave it out unless Claude's own search behaviour is part of the question.
+- **Ask about evidence, not "the best".** Questions like "best AI tools for X" return SEO listicles that every engine cites. Ask what leaderboards, papers or named practitioners show.
+- **To search chosen X accounts or a date window, run Grok locally.** The Modal endpoint accepts only `q`, `depth` and `providers`. `tools/grok_handles.py` calls the same Grok provider with `--handles`, `--from`, `--to` and `--list`. A general Grok search for "who are the experts" returns a mixed list; searching named accounts works better.
+- **Phone screenshots need Playwright, not headless Chrome.** Headless Chrome will not render narrower than about 500 px, so a 390 px screenshot is a cropped 500 px page. Use the system Python's Playwright with `chromium.launch(channel="chrome")` and a 390 x 844 mobile viewport. Nothing has to be installed.
+
 ## Components
 
 | Component | Path | Description |
